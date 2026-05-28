@@ -1,4 +1,4 @@
-package com.tienda.repositorio;
+package com.tienda.repository;
 
 import com.tienda.entity.Categoria;
 import org.springframework.data.jpa.repository.JpaRepository;
