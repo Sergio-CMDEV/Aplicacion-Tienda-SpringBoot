@@ -21,6 +21,8 @@ public class TiendaApplication {
 	CommandLineRunner datos(CategoriaRepositorio cats, ProductoRepositorio prods) {
 		return args -> {
 
+			if (cats.count() > 0) return;
+
 			//Categorias
 			Categoria electronica = new Categoria("Electrónica", "Dispositivos y gadgets electrónicos", true);
 			Categoria ropa = new Categoria("Ropa", "Prendas de vestir para todas las edades", true);
