@@ -41,4 +41,8 @@ public class Categoria {
 
     public boolean isActiva() { return activa; }
     public void setActiva(boolean activa) { this.activa = activa; }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
 }
