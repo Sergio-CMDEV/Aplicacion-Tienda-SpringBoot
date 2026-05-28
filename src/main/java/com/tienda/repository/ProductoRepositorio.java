@@ -2,26 +2,24 @@ package com.tienda.repository;
 
 import com.tienda.entity.Producto;
 import org.springframework.data.jpa.repository.JpaRepository;
-import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.repository.query.Param;
 import java.math.BigDecimal;
 import java.util.List;
 
 public interface ProductoRepositorio extends JpaRepository<Producto, String> {
 
-    @Query("SELECT p FROM Producto p WHERE p.nombre LIKE %:texto% AND p.stock > :stock")
-    List<Producto> buscarPorNombreYStockMinimo(@Param("texto") String texto, @Param("stock") int stock);
+    // And - por nombre y stock
+    List<Producto> findByNombreContainingAndStockGreaterThan(String nombre, int stock);
 
-    @Query("SELECT p FROM Producto p WHERE p.precio BETWEEN :min AND :max")
-    List<Producto> buscarPorRangoDePrecio(@Param("min") BigDecimal min, @Param("max") BigDecimal max);
+    // Between - por rango de precio
+    List<Producto> findByPrecioBetween(BigDecimal min, BigDecimal max);
 
-    @Query("SELECT p FROM Producto p WHERE p.stock > :stock")
-    List<Producto> buscarConStockMayorQue(@Param("stock") int stock);
+    // GreaterThan - por stock
+    List<Producto> findByStockGreaterThan(int stock);
 
-    @Query("SELECT p FROM Producto p WHERE p.nombre LIKE %:texto%")
-    List<Producto> buscarPorNombre(@Param("texto") String texto);
+    // Containing - por nombre
+    List<Producto> findByNombreContaining(String texto);
 
-    @Query("SELECT p FROM Producto p WHERE p.categoria.nombre = :nombreCategoria")
-    List<Producto> buscarPorCategoria(@Param("nombreCategoria") String nombreCategoria);
+    // Por categoría
+    List<Producto> findByCategoriaNombre(String nombreCategoria);
 
 }

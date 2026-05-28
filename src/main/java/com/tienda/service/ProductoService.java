@@ -35,15 +35,15 @@ public class ProductoService {
     }
 
     public List<Producto> buscarPorNombre(String texto) {
-        return repositorio.buscarPorNombre(texto);
+        return repositorio.findByNombreContaining(texto);
     }
 
     public List<Producto> buscarPorRangoDePrecio(BigDecimal min, BigDecimal max) {
-        return repositorio.buscarPorRangoDePrecio(min, max);
+        return repositorio.findByPrecioBetween(min, max);
     }
 
     public List<Producto> buscarPorCategoria(String nombreCategoria) {
-        return repositorio.buscarPorCategoria(nombreCategoria);
+        return repositorio.findByCategoriaNombre(nombreCategoria);
     }
 
 }

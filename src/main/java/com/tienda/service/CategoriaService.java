@@ -35,11 +35,11 @@ public class CategoriaService {
     }
 
     public List<Categoria> buscarPorNombre(String texto) {
-        return repositorio.buscarPorNombre(texto);
+        return repositorio.findByNombreContaining(texto);
     }
 
     public List<Categoria> buscarActivasPorNombre(boolean activa, String texto) {
-        return repositorio.buscarActivasPorNombre(activa, texto);
+        return repositorio.findByActivaAndNombreContaining(activa, texto);
     }
 
 }
