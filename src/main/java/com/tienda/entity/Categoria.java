@@ -1,23 +1,29 @@
 package com.tienda.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import java.util.UUID;
 
+@Schema(description = "Categoría de productos")
 @Entity
 @Table(name = "categorias")
 public class Categoria {
 
+    @Schema(description = "Identificador único de la categoría")
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "id", updatable = false, nullable = false)
     private UUID id;
 
+    @Schema(description = "Nombre único de la categoría", example = "Electrónica")
     @Column(unique = true, nullable = false)
     private String nombre;
 
+    @Schema(description = "Descripción de la categoría", example = "Dispositivos y gadgets electrónicos")
     @Column(columnDefinition = "TEXT")
     private String descripcion;
 
+    @Schema(description = "Indica si la categoría está activa", example = "true")
     private boolean activa;
 
     //Constructor vacío (obligatorio para JPA)

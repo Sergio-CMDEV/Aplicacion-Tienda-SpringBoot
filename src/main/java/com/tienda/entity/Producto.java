@@ -1,24 +1,31 @@
 package com.tienda.entity;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 import java.math.BigDecimal;
 
+@Schema(description = "Producto de la tienda")
 @Entity
 @Table(name = "productos")
 public class Producto {
 
+    @Schema(description = "Código único del producto", example = "ELEC-001")
     @Id
     @Column(nullable = false, unique = true)
     private String sku;
 
+    @Schema(description = "Nombre del producto", example = "Auriculares Bluetooth")
     @Column(nullable = false)
     private String nombre;
 
+    @Schema(description = "Precio del producto", example = "49.99")
     @Column(nullable = false)
     private BigDecimal precio;
 
+    @Schema(description = "Unidades disponibles", example = "30")
     private int stock;
 
+    @Schema(description = "URL de la imagen del producto", example = "https://i.imgur.com/auriculares.jpg")
     private String imagen;
 
     @ManyToOne
